@@ -1,0 +1,4 @@
+name = "aurora-christmas-tree"
+compatibility_date = "2026-12-25"
+# 指向 dist，wrangler pages deploy 无需再手动传目录
+pages_build_output_dir = "./dist"

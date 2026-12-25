@@ -48,14 +48,30 @@ src/
 
 **必须用 HTTPS**（或 `localhost`）。摄像头 API 只在安全上下文可用，明文 HTTP 下 `navigator.mediaDevices` 为 `undefined`，手势功能会被禁用——这只影响摄像头，鼠标/触屏模式仍然可用。
 
-免费 HTTPS 托管选项：
+### 部署到 Cloudflare Pages（推荐：免费、无需域名、国内可直连）
 
-- **Cloudflare Pages**：连仓库 → 构建命令 `npm run build` → 输出目录 `dist`
-- **Vercel**：导入仓库 → 框架选 Vite → 输出目录 `dist`
-- **Netlify**：导入仓库 → 构建 `npm run build` → 发布目录 `dist`
-- **GitHub Pages**：仓库 Settings → Pages → 来源选 GitHub Actions，构建产物推到 `gh-pages` 分支
+⚠️ **必须部署到 Pages，不能用 Workers。** `workers.dev` 整个根域被 GFW DNS 污染，国内解析到投毒 IP 后 TLS 握手超时；`pages.dev` 未被污染，实测可直连。`wrangler.toml` 里的 `pages_build_output_dir` 会让 `wrangler deploy`（Workers）直接报错拦截，防止误部署。
 
-部署在子目录时（GitHub Pages 项目站、`/gift/` 这类路径）已经处理好了：`vite.config.js` 里 `base: './'` 用相对路径产出，`sw.js` 也是相对路径注册，manifest 里全是 `./` 开头的相对地址。
+命令行部署：
+
+```bash
+npm install
+npx wrangler login
+npx wrangler pages project create aurora-christmas-tree --production-branch main
+npm run deploy        # = vite build && wrangler pages deploy
+```
+
+拖拽部署（不用命令行）：Cloudflare 控制台 → Workers & Pages → Create application → Get started → **Drag and drop your files**，项目名填 `aurora-christmas-tree`，把 `dist/` 拖进去。地址同样是 `*.pages.dev`。
+
+其他免费 HTTPS 托管选项：
+
+- **Cloudflare Pages**：`*.pages.dev`，国内实测可直连 ← 推荐
+- **Netlify**：`*.netlify.app`，实测可直连
+- **Vercel**：`*.vercel.app` ❌ 国内被封，但**绑自有域名并把 CNAME 指向 `cname-china.vercel-dns.com` 后可用**（不需要备案）
+- **腾讯云 EdgeOne Pages**：默认 `*.edgeone.app` 在大陆受限（需 3 小时有效的预览链接），要长期稳定访问必须绑自定义域名，且境内加速需 ICP 备案
+- **GitHub Pages**：`*.github.io`，部分线路不通
+
+部署在子目录时（GitHub Pages 项目站、`/gift/` 这类路径）已经处理好了：`vite.config.js` 里 `base: './'` 用相对路径产出，`sw.js` 也是相对路径注册，manifest 里全是 `./` 开头的相对地址。`public/_headers` 给 wasm/模型设了长缓存、给 `sw.js` 设了不缓存。
 
 装成 App：iOS Safari「分享 → 添加到主屏幕」，Android Chrome「⋮ → 添加到主屏幕」。Service Worker 会缓存应用外壳，wasm 和模型走缓存优先，二次打开不用重新下载。
 

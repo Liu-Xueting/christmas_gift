@@ -1,0 +1,24 @@
+# Service Worker 必须每次回源校验，否则用户永远拿不到新版本
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+# MediaPipe wasm 运行时与手势识别模型：内容不变，长缓存
+/wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 构建产物带哈希，可长期缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 页面与图标
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
