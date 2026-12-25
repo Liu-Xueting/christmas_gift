@@ -1,0 +1,36 @@
+{
+  "name": "极光圣诞树 · 手势交互粒子圣诞树",
+  "short_name": "极光圣诞树",
+  "description": "用摄像头手势控制的 three.js 粒子圣诞树：握拳聚合、张开绽放、捏合抓照片、比心下爱心雨。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#040914",
+  "theme_color": "#040914",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

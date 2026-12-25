@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./pwa-icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040914" />
+    <meta name="description" content="用摄像头手势控制的 three.js 粒子圣诞树" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="极光圣诞树" />
+    <title>极光圣诞树 · 手势交互粒子圣诞树</title>
+  </head>
+  <body>
+    <!-- three.js 渲染容器 -->
+    <div id="app"></div>
+
+    <!-- 左上角：品牌 + 手势说明 -->
+    <div class="hud-top ui-layer">
+      <div>
+        <div class="brand-title">极光<span>圣诞树</span></div>
+        <div class="brand-sub">AURORA CHRISTMAS TREE</div>
+      </div>
+      <div id="theme-label" class="theme-tag">冰蓝 × 极光粉</div>
+      <div class="gesture-card">
+        <b>🖐️ 张开</b><i>·</i>粒子绽放 <b>✊ 握拳</b><i>·</i>聚合成树<br />
+        <b>👌 捏合</b><i>·</i>抓取照片 <b>🫰 比心</b><i>·</i>爱心雨<br />
+        <b>☝️ 食指</b><i>·</i>切换配色 <b>✌️ 剪刀</b><i>·</i>大雪开关
+      </div>
+    </div>
+
+    <!-- 右上角：快捷操作 -->
+    <div class="hud-tr ui-layer">
+      <button id="btn-cam" class="icon-btn">📷 开启手势</button>
+      <button id="btn-upload" class="icon-btn">📁 上传照片</button>
+      <button id="btn-hide" class="icon-btn">🙈 隐藏界面</button>
+      <button id="btn-fullscreen" class="icon-btn">⛶ 全屏</button>
+    </div>
+
+    <!-- 右下角：摄像头画中画 -->
+    <div id="pip" class="pip hidden">
+      <div class="pip-video-wrap">
+        <video id="cam-video" playsinline muted autoplay></video>
+        <canvas id="cam-overlay" width="432" height="324"></canvas>
+        <div id="cam-off" class="cam-off">摄像头未开启</div>
+      </div>
+      <div class="pip-bar">
+        <span id="cam-dot" class="dot idle"></span>
+        <span id="gesture-status">请把手放到镜头前</span>
+      </div>
+      <button id="btn-cam-retry" class="pip-retry hidden">重试开启摄像头</button>
+    </div>
+
+    <!-- 底部控制栏 -->
+    <div class="dock ui-layer">
+      <button id="btn-bloom" class="dock-btn accent">🌸 绽放</button>
+      <button id="btn-theme" class="dock-btn">🎨 配色</button>
+      <button id="btn-snow" class="dock-btn">❄️ 小雪</button>
+      <button id="btn-heart" class="dock-btn">💗 爱心雨</button>
+      <button id="btn-music" class="dock-btn">🎵 音乐</button>
+    </div>
+    <div class="hint-bar">拖拽旋转 · 滚轮缩放 · 点击照片放大 · 空格绽放 · T 换配色 · H 隐藏界面 · F 全屏</div>
+
+    <!-- 祝福横幅 -->
+    <div id="blessing" class="blessing">
+      <div class="blessing-text">Merry Christmas</div>
+      <!-- <div class="blessing-sub">愿你今晚有星光，也有我</div> -->
+      <div class="blessing-sub">祝邢译元小朋友圣诞快乐！</div>
+    </div>
+
+    <!-- 照片提示 -->
+    <div id="photo-caption" class="photo-caption hidden">📷 照片已抓取 · 张开手掌或点击别处放下</div>
+
+    <!-- 隐藏的文件选择框 -->
+    <input id="file-input" type="file" accept="image/*" multiple class="hidden" />
+
+    <!-- 欢迎层 -->
+    <div id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="welcome-badge">AURORA CHRISTMAS</div>
+        <h1>极光圣诞树</h1>
+        <div class="welcome-sub">粒子凝聚的圣诞树，等待你的手势点亮</div>
+
+        <div class="welcome-gestures">
+          <div><span>🖐️</span>张开 · 绽放</div>
+          <div><span>✊</span>握拳 · 聚合</div>
+          <div><span>👌</span>捏合 · 抓照片</div>
+          <div><span>🫰</span>比心 · 爱心雨</div>
+          <div><span>☝️</span>食指 · 换配色</div>
+          <div><span>✌️</span>剪刀 · 大雪</div>
+        </div>
+
+        <div class="welcome-actions">
+          <button id="btn-start-cam" class="btn-primary">
+            <div id="model-progress-bar" class="btn-progress-fill"></div>
+            <span id="btn-start-cam-label">✨ 开启摄像头 · 手势唤醒</span>
+          </button>
+          <button id="btn-start-mouse" class="btn-ghost">先用鼠标 / 触屏体验</button>
+        </div>
+
+        <div id="welcome-status" class="welcome-status"></div>
+        <div id="wechat-tip" class="wechat-tip hidden">
+          检测到微信内置浏览器：摄像头需要 HTTPS 环境；若长时间无响应，请点击「先用鼠标 / 触屏体验」。
+        </div>
+        <div class="privacy-note">摄像头画面仅在本机浏览器内实时处理，不会上传任何数据。</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

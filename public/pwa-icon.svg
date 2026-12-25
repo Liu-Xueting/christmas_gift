@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="space" cx="50%" cy="36%" r="72%">
+      <stop offset="0" stop-color="#0b1e3d"/>
+      <stop offset="0.5" stop-color="#1b1038"/>
+      <stop offset="1" stop-color="#040914"/>
+    </radialGradient>
+    <radialGradient id="treeAura">
+      <stop offset="0" stop-color="#8ee3ff" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#8ee3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora" x1="82" y1="250" x2="430" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ee3ff"/>
+      <stop offset="0.46" stop-color="#8ee3ff"/>
+      <stop offset="1" stop-color="#ff9fe5"/>
+    </linearGradient>
+    <linearGradient id="treeBody" x1="222" y1="132" x2="300" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8f7ff"/>
+      <stop offset="0.24" stop-color="#8ee3ff"/>
+      <stop offset="0.64" stop-color="#8ee3ff" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#0b1e3d"/>
+    </linearGradient>
+    <linearGradient id="starFace" x1="256" y1="70" x2="256" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8f7ff"/>
+      <stop offset="0.58" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#8ee3ff"/>
+    </linearGradient>
+    <radialGradient id="starGlow">
+      <stop offset="0" stop-color="#e8f7ff" stop-opacity="0.48"/>
+      <stop offset="0.38" stop-color="#8ee3ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#8ee3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="groundGlow">
+      <stop offset="0" stop-color="#8ee3ff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#8ee3ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="auroraBlur" x="-25%" y="-45%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- 不透明的深空背景完整覆盖画布 -->
+  <rect width="512" height="512" fill="#040914"/>
+  <rect width="512" height="512" fill="url(#space)"/>
+
+  <!-- 极光与树身光晕均位于主体后方 -->
+  <circle cx="256" cy="264" r="174" fill="url(#treeAura)"/>
+  <path d="M82 262C142 180 198 191 254 151C318 105 373 121 430 86L430 124C376 155 326 144 271 185C209 232 146 215 82 294Z" fill="url(#aurora)" opacity="0.36" filter="url(#auroraBlur)"/>
+  <path d="M91 257C148 187 201 197 257 158C319 115 371 129 421 99" stroke="url(#aurora)" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+
+  <ellipse cx="256" cy="434" rx="128" ry="14" fill="url(#groundGlow)"/>
+
+  <!-- 树干与四层叠合的几何三角形 -->
+  <rect x="242" y="404" width="28" height="38" rx="4" fill="#1b1038" stroke="#8ee3ff" stroke-opacity="0.32"/>
+
+  <g stroke="#8ee3ff" stroke-opacity="0.4" stroke-width="1.4" stroke-linejoin="round">
+    <g>
+      <path d="M256 292L122 420H390L256 292Z" fill="url(#treeBody)"/>
+      <path d="M256 292L390 420H256V292Z" fill="#040914" fill-opacity="0.2" stroke="none"/>
+      <path d="M256 292L122 420H390L256 292Z"/>
+    </g>
+    <g>
+      <path d="M256 236L149 355H363L256 236Z" fill="url(#treeBody)"/>
+      <path d="M256 236L363 355H256V236Z" fill="#040914" fill-opacity="0.18" stroke="none"/>
+      <path d="M256 236L149 355H363L256 236Z"/>
+    </g>
+    <g>
+      <path d="M256 183L176 290H336L256 183Z" fill="url(#treeBody)"/>
+      <path d="M256 183L336 290H256V183Z" fill="#040914" fill-opacity="0.16" stroke="none"/>
+      <path d="M256 183L176 290H336L256 183Z"/>
+    </g>
+    <g>
+      <path d="M256 132L202 225H310L256 132Z" fill="url(#treeBody)"/>
+      <path d="M256 132L310 225H256V132Z" fill="#040914" fill-opacity="0.14" stroke="none"/>
+      <path d="M256 132L202 225H310L256 132Z"/>
+    </g>
+  </g>
+
+  <!-- 树身粒子 -->
+  <g>
+    <circle cx="256" cy="165" r="2.8" fill="#e8f7ff"/>
+    <circle cx="233" cy="204" r="3" fill="#ff9fe5"/>
+    <circle cx="278" cy="250" r="2.7" fill="#e8f7ff"/>
+    <circle cx="207" cy="270" r="2.2" fill="#8ee3ff"/>
+    <circle cx="299" cy="321" r="3" fill="#ff9fe5"/>
+    <circle cx="183" cy="338" r="2.5" fill="#e8f7ff"/>
+    <circle cx="256" cy="344" r="2.3" fill="#ff9fe5"/>
+    <circle cx="247" cy="378" r="3" fill="#e8f7ff"/>
+    <circle cx="332" cy="391" r="2.6" fill="#8ee3ff"/>
+    <circle cx="217" cy="402" r="2.4" fill="#ff9fe5"/>
+  </g>
+
+  <!-- 周围稀疏的星尘粒子 -->
+  <g>
+    <circle cx="197" cy="103" r="1.6" fill="#e8f7ff" opacity="0.62"/>
+    <circle cx="319" cy="79" r="1.8" fill="#8ee3ff" opacity="0.68"/>
+    <circle cx="164" cy="139" r="2" fill="#8ee3ff" opacity="0.72"/>
+    <circle cx="347" cy="152" r="2.4" fill="#ff9fe5" opacity="0.78"/>
+    <circle cx="119" cy="236" r="1.8" fill="#e8f7ff" opacity="0.64"/>
+    <circle cx="394" cy="247" r="2" fill="#8ee3ff" opacity="0.72"/>
+    <circle cx="100" cy="350" r="2.2" fill="#ff9fe5" opacity="0.65"/>
+    <circle cx="412" cy="365" r="1.8" fill="#e8f7ff" opacity="0.66"/>
+    <circle cx="158" cy="426" r="2" fill="#8ee3ff" opacity="0.65"/>
+    <circle cx="357" cy="437" r="2" fill="#ff9fe5" opacity="0.62"/>
+  </g>
+
+  <!-- 顶部五角星与径向柔光 -->
+  <circle cx="256" cy="100" r="46" fill="url(#starGlow)"/>
+  <path d="M256 70L264.52 88.27L284.53 90.73L269.33 104.33L273.63 124.27L256 114L238.37 124.27L242.67 104.33L227.47 90.73L247.48 88.27L256 70Z" fill="url(#starFace)" stroke="#e8f7ff" stroke-opacity="0.72" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="256" cy="99" r="3.2" fill="#e8f7ff"/>
+</svg>
